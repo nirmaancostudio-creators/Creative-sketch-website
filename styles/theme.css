@@ -1,0 +1,110 @@
+/* ============================================================
+   THEME.CSS — CSS Custom Properties for Light / Dark Modes
+   ============================================================ */
+
+:root {
+  /* Light Mode (default) */
+  --bg-primary: #F5F0E8;
+  --bg-secondary: #EDE8DC;
+  --bg-tertiary: #E4DDD0;
+  --text-primary: #1A1A1A;
+  --text-secondary: #555555;
+  --text-tertiary: #888888;
+  --accent: #C23B22;
+  --accent-hover: #A8321C;
+  --border: #2A2A2A;
+  --border-light: #C8C2B8;
+  --paper-grain-opacity: 0.03;
+  --shadow-color: rgba(0, 0, 0, 0.12);
+  --shadow-strong: rgba(0, 0, 0, 0.25);
+  --card-bg: #FFFFFF;
+  --tag-bg: #E4DDD0;
+  --tag-color: #1A1A1A;
+  --nav-blur-bg: rgba(245, 240, 232, 0.88);
+  --speech-bubble-bg: #EDE8DC;
+  --input-border: #2A2A2A;
+  --input-line: #C8C2B8;
+  --progress-track: #C8C2B8;
+  --progress-fill: #1A1A1A;
+  --overlay-alpha: 0.04;
+  --section-hero-bg: #0D0D0D;
+  --section-hero-text: #F5F0E8;
+
+  /* Fonts */
+  --font-display: 'Caveat', cursive;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing Scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 10rem;
+
+  /* Border Radius */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-med: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-theme: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0D0D0D;
+  --bg-secondary: #1A1A1A;
+  --bg-tertiary: #242424;
+  --text-primary: #F5F0E8;
+  --text-secondary: #AAAAAA;
+  --text-tertiary: #777777;
+  --accent: #C23B22;
+  --accent-hover: #D94427;
+  --border: #E0DDD5;
+  --border-light: #383838;
+  --paper-grain-opacity: 0.05;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --shadow-strong: rgba(0, 0, 0, 0.7);
+  --card-bg: #1A1A1A;
+  --tag-bg: #2A2A2A;
+  --tag-color: #AAAAAA;
+  --nav-blur-bg: rgba(13, 13, 13, 0.88);
+  --speech-bubble-bg: #1A1A1A;
+  --input-border: #E0DDD5;
+  --input-line: #383838;
+  --progress-track: #383838;
+  --progress-fill: #F5F0E8;
+}
+
+/* System preference initial */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-primary: #0D0D0D;
+    --bg-secondary: #1A1A1A;
+    --bg-tertiary: #242424;
+    --text-primary: #F5F0E8;
+    --text-secondary: #AAAAAA;
+    --text-tertiary: #777777;
+    --accent: #C23B22;
+    --accent-hover: #D94427;
+    --border: #E0DDD5;
+    --border-light: #383838;
+    --paper-grain-opacity: 0.05;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --shadow-strong: rgba(0, 0, 0, 0.7);
+    --card-bg: #1A1A1A;
+    --tag-bg: #2A2A2A;
+    --tag-color: #AAAAAA;
+    --nav-blur-bg: rgba(13, 13, 13, 0.88);
+    --speech-bubble-bg: #1A1A1A;
+    --input-border: #E0DDD5;
+    --input-line: #383838;
+    --progress-track: #383838;
+    --progress-fill: #F5F0E8;
+  }
+}

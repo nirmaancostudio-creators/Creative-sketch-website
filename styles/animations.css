@@ -1,0 +1,340 @@
+/* ============================================================
+   ANIMATIONS.CSS — Keyframes, entrance classes, transitions
+   ============================================================ */
+
+/* ---- Base Entrance States ---- */
+.anim-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+}
+
+.anim-word.visible {
+  animation: wordReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes wordReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Fade Up ---- */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Fade In ---- */
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  will-change: opacity;
+}
+
+.fade-in.visible {
+  opacity: 1;
+}
+
+/* ---- Slide From Right ---- */
+.slide-right {
+  opacity: 0;
+  transform: translateX(60px) rotate(-2deg);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.slide-right.visible {
+  opacity: 1;
+  transform: translateX(0) rotate(0deg);
+}
+
+/* ---- Stagger Children ---- */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.stagger-children.visible > *:nth-child(1) { transition-delay: 0ms; }
+.stagger-children.visible > *:nth-child(2) { transition-delay: 100ms; }
+.stagger-children.visible > *:nth-child(3) { transition-delay: 200ms; }
+.stagger-children.visible > *:nth-child(4) { transition-delay: 300ms; }
+.stagger-children.visible > *:nth-child(5) { transition-delay: 400ms; }
+.stagger-children.visible > *:nth-child(6) { transition-delay: 500ms; }
+.stagger-children.visible > *:nth-child(7) { transition-delay: 600ms; }
+.stagger-children.visible > *:nth-child(8) { transition-delay: 700ms; }
+
+.stagger-children.visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Process steps are animated by GSAP (animations.js) */
+.process-step {
+  will-change: opacity, transform;
+}
+
+/* Progress bar width animated by GSAP (animations.js) */
+.progress-fill {
+  width: 0%;
+  will-change: width;
+}
+
+/* ---- Theme Toggle Rotate ---- */
+.theme-icon {
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="dark"] .theme-icon {
+  transform: rotate(180deg);
+}
+
+/* ---- Nav Link Underline Draw ---- */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* ---- CTA Button Hover ---- */
+.btn-sketch {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.btn-sketch .btn-border {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.btn-sketch .btn-border rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+.btn-sketch:hover .btn-border rect {
+  stroke-dashoffset: 0;
+}
+
+/* ---- Scroll Progress Bar ---- */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 10001;
+  transition: transform 0.05s linear;
+  will-change: transform;
+}
+
+/* ---- Hero Artwork Card Entrance ---- */
+@keyframes heroArtworkIn {
+  0% {
+    opacity: 0;
+    transform: translateX(60px) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(-0.5deg);
+  }
+}
+
+.hero-artwork-card {
+  animation: heroArtworkIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+}
+
+/* ---- Hamburger Menu ---- */
+.hamburger-line {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--text-primary);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
+}
+
+.hamburger.open .hamburger-line:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.hamburger.open .hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburger.open .hamburger-line:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ---- Mobile Nav Drawer ---- */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-primary);
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  transform: translateY(-100%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.mobile-nav.open {
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+/* ---- Tool Card Hover ---- */
+.tool-card {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.tool-card:hover {
+  transform: translateY(-4px);
+  background-color: var(--bg-tertiary);
+}
+
+/* ---- Social Icon Hover ---- */
+.social-icon {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-3px);
+  color: var(--accent);
+}
+
+/* ---- Submit Button Ink Stroke ---- */
+.submit-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-primary);
+  transform: translateX(-101%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.submit-btn.submitting::after {
+  transform: translateX(0);
+}
+
+.submit-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Form Success State ---- */
+@keyframes formSuccess {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.form-success {
+  animation: formSuccess 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;
+}
+
+/* ---- Error Message (Margin Annotation Style) ---- */
+@keyframes errorSlide {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.field-error {
+  animation: errorSlide 0.2s ease forwards;
+}
+
+/* ---- Reduced Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+  }
+
+  .fade-up,
+  .fade-in,
+  .slide-right,
+  .stagger-children > *,
+  .process-step {
+    opacity: 0;
+    transform: none !important;
+    transition: opacity 0.2s ease !important;
+  }
+
+  .fade-up.visible,
+  .fade-in.visible,
+  .slide-right.visible,
+  .stagger-children.visible > *,
+  .process-step.visible {
+    opacity: 1;
+  }
+
+  .hero-artwork-card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .anim-word {
+    opacity: 0;
+    transform: none;
+  }
+
+  .anim-word.visible {
+    animation: wordRevealSimple 0.2s ease forwards;
+  }
+
+  @keyframes wordRevealSimple {
+    to { opacity: 1; }
+  }
+}

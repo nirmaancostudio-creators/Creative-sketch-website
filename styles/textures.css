@@ -1,0 +1,181 @@
+/* ============================================================
+   TEXTURES.CSS — Paper grain, cross-hatch, ink effects
+   ============================================================ */
+
+/* ---- Paper Grain Overlay ---- */
+.paper-grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: var(--paper-grain-opacity, 0.04);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ---- Cross-Hatch SVG Divider ---- */
+.crosshatch-divider {
+  width: 100%;
+  height: 48px;
+  overflow: visible;
+  display: block;
+}
+
+.crosshatch-divider svg {
+  width: 100%;
+  height: 100%;
+}
+
+.crosshatch-line {
+  stroke: var(--border);
+  stroke-width: 0.8;
+  fill: none;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  transition: stroke-dashoffset 1.2s ease-in-out;
+}
+
+.crosshatch-line.drawn {
+  stroke-dashoffset: 0;
+}
+
+/* ---- Sketch Border Filter ---- */
+.sketch-border {
+  position: relative;
+}
+
+.sketch-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 1.5px solid var(--border);
+  pointer-events: none;
+  z-index: 1;
+  /* Slight roughness via clip-path wiggle */
+  clip-path: polygon(
+    0% 1%, 1% 0%, 99% 0%, 100% 1%,
+    100% 99%, 99% 100%, 1% 100%, 0% 99%
+  );
+}
+
+/* ---- Ink Splatter Decoration ---- */
+.ink-splatter {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.06;
+}
+
+.ink-splatter svg {
+  fill: var(--text-primary);
+}
+
+/* ---- Pencil Smudge ---- */
+.pencil-smudge {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--text-secondary) 0%, transparent 70%);
+  opacity: 0.04;
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+/* ---- Ruled Line Input Styling ---- */
+.ruled-input-container {
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.ruled-input-container::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--input-line);
+  transform-origin: left center;
+  transition: background-color var(--transition-fast), transform 0.3s ease;
+}
+
+.ruled-input-container:focus-within::after {
+  background: var(--accent);
+  transform: scaleX(1);
+}
+
+/* ---- Sketchbook Ruled Lines Background ---- */
+.sketchbook-bg {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent calc(1.75rem - 1px),
+    var(--input-line) calc(1.75rem - 1px),
+    var(--input-line) 1.75rem
+  );
+  background-size: 100% 1.75rem;
+}
+
+/* ---- Ink Stroke Button Animation ---- */
+@keyframes inkStroke {
+  0% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0% 0 0); }
+}
+
+.ink-stroke-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  z-index: -1;
+  animation: inkStroke 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ---- SVG Trace Hover Effect ---- */
+.trace-border {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.trace-border rect {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+.gallery-card:hover .trace-border rect {
+  stroke-dashoffset: 0;
+}
+
+/* ---- Decorative Corner Marks ---- */
+.corner-marks {
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+}
+
+.corner-marks::before,
+.corner-marks::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+}
+
+.corner-marks::before {
+  top: 0;
+  left: 0;
+  border-top: 1.5px solid var(--border);
+  border-left: 1.5px solid var(--border);
+}
+
+.corner-marks::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1.5px solid var(--border);
+  border-right: 1.5px solid var(--border);
+}
